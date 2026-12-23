@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>گردونه شانس پژی‌بات</title>
+<meta name="claude:search" content="گردونه شانس روزانه برای ربات پژی‌بات در سروش. بازیکن از داخل ربات لینک را باز می‌کند، گردونه را می‌چرخاند و جایزه سکه‌ای را می‌بیند. ظاهر تیره و رازآلود با رنگ‌های بنفش، شرابی و طلایی دارد. مشابه گردونه شانس و چرخ شانس.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f1e9d8;
+    --bg-glow: #e6d6b4;
+    --ink: #24122b;
+    --ink-soft: #5a4660;
+    --gold: #8a6411;
+    --panel: #fbf6ea;
+    --line: #cdb98d;
+    --pointer: #6b1630;
+    --btn-bg: #3a1747;
+    --btn-ink: #f6dd9a;
+    --btn-off: #8f8196;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #120b1d;
+      --bg-glow: #2a1233;
+      --ink: #f3e7cf;
+      --ink-soft: #b9a8c4;
+      --gold: #e0b94f;
+      --panel: #1d1229;
+      --line: #4a2f56;
+      --pointer: #e0b94f;
+      --btn-bg: #e0b94f;
+      --btn-ink: #1b0f24;
+      --btn-off: #5d4b69;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #120b1d;
+    --bg-glow: #2a1233;
+    --ink: #f3e7cf;
+    --ink-soft: #b9a8c4;
+    --gold: #e0b94f;
+    --panel: #1d1229;
+    --line: #4a2f56;
+    --pointer: #e0b94f;
+    --btn-bg: #e0b94f;
+    --btn-ink: #1b0f24;
+    --btn-off: #5d4b69;
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: radial-gradient(120% 70% at 50% 0%, var(--bg-glow) 0%, var(--bg) 62%) no-repeat, var(--bg);
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Vazirmatn", Tahoma, "Segoe UI", system-ui, sans-serif;
+    line-height: 1.7;
+    display: flex;
+    justify-content: center;
+  }
+  main {
+    width: 100%;
+    max-width: 460px;
+    padding: 28px 20px 40px;
+    text-align: center;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 0;
+  }
+  .sub { margin: 0 auto 22px; color: var(--ink-soft); font-size: 15px; max-width: 34ch; }
+  .stage { position: relative; width: fit-content; margin: 0 auto; }
+  .disc {
+    width: fit-content;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0 0 6px var(--line), 0 0 0 9px var(--gold), 0 18px 50px rgba(0, 0, 0, .35);
+  }
+  #wheel {
+    display: block;
+    transform: rotate(0deg);
+    transition: transform 5.6s cubic-bezier(.12, .62, .08, 1);
+  }
+  .pointer {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    width: 0; height: 0;
+    transform: translateX(-50%);
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 30px solid var(--pointer);
+    filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .4));
+    z-index: 2;
+  }
+  .hub {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 22%; aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--panel);
+    border: 4px solid var(--gold);
+    display: grid; place-items: center;
+    font-size: 26px;
+    z-index: 2;
+  }
+  #spin {
+    margin-top: 34px;
+    min-width: 200px;
+    padding: 13px 30px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    font: inherit;
+    font-weight: 900;
+    font-size: 19px;
+    cursor: pointer;
+  }
+  #spin:disabled { background: var(--btn-off); cursor: not-allowed; }
+  #spin:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .panel {
+    margin: 26px auto 0;
+    padding: 18px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel);
+    min-height: 92px;
+    display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .panel strong { font-size: 24px; color: var(--gold); font-weight: 900; }
+  .panel span { color: var(--ink-soft); font-size: 15px; }
+  .panel strong.code { font-size: 38px; letter-spacing: .25em; color: var(--ink); padding-inline-start: .25em; }
+  .warn strong { color: var(--ink); font-size: 18px; }
+  .odds {
+    margin: 22px auto 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel);
+    padding: 14px 18px 8px;
+    text-align: right;
+  }
+  .odds h2 { margin: 0 0 6px; font-size: 17px; font-weight: 900; }
+  .odds ul { list-style: none; margin: 0; padding: 0; }
+  .odds li {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .odds li b { color: var(--gold); font-weight: 900; }
+  @media (prefers-reduced-motion: reduce) {
+    #wheel { transition-duration: .6s; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>گردونه شانس</h1>
+  <p class="sub">بچرخون و ببین امروز چقدر سکه نصیبت می‌شه.</p>
+
+  <div class="stage">
+    <div class="pointer" aria-hidden="true"></div>
+    <div class="disc"><canvas id="wheel" role="img" aria-label="گردونه شانس با هشت جایزه"></canvas></div>
+    <div class="hub" aria-hidden="true">🎡</div>
+  </div>
+
+  <button id="spin" type="button">بچرخون</button>
+
+  <div class="panel" id="panel" aria-live="polite"></div>
+
+  <section class="odds" aria-label="شانس هر جایزه">
+    <h2>شانس هر جایزه</h2>
+    <ul id="odds"></ul>
+  </section>
+</main>
+
+<script>
+(function () {
+  var PRIZES = [50, 250, 25, 500, 100, 1000, 150, 2500];
+  var CHANCES = [30, 4, 35, 0.8, 20, 0.15, 10, 0.05];
+  // ربات جایزه‌ها و شانس‌ها رو توی لینک می‌فرسته؛ پس با عوض شدن اونا لازم نیست سایت دوباره آپلود بشه
+  try {
+    var q = new URLSearchParams(location.search);
+    var qp = (q.get('p') || '').split(',').map(Number);
+    var qc = (q.get('c') || '').split(',').map(Number);
+    if (qp.length === PRIZES.length && qp.every(function (x) { return isFinite(x) && x > 0; })) PRIZES = qp;
+    if (qc.length === CHANCES.length && qc.every(function (x) { return isFinite(x) && x >= 0; })) CHANCES = qc;
+  } catch (e) {}
+  var N = PRIZES.length, SEG = 360 / N;
+  var canvas = document.getElementById('wheel');
+  var spinBtn = document.getElementById('spin');
+  var panel = document.getElementById('panel');
+  var fa = function (n) { return n.toLocaleString('fa-IR'); };
+
+  var token = '';
+  function fnv(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+  function readTarget() {
+    token = '';
+    var seg = null, tok = null;
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('seg') !== null) { seg = q.get('seg'); tok = q.get('t'); }
+    } catch (e) {}
+    if (seg === null) {
+      var m = /^#seg-(\d+)-([a-z0-9]{4,20})$/.exec(location.hash);
+      if (m) { seg = m[1]; tok = m[2]; }
+    }
+    if (seg === null || !/^\d+$/.test(seg) || !/^[a-z0-9]{4,20}$/.test(tok || '')) return null;
+    var i = parseInt(seg, 10);
+    if (!(i >= 0 && i < N)) return null;
+    token = tok;
+    return i;
+  }
+  var target = readTarget();
+  var spinning = false, finished = false;
+
+  function setPanel(html, warn) {
+    panel.className = 'panel' + (warn ? ' warn' : '');
+    panel.innerHTML = html;
+  }
+  function intro() {
+    if (target === null) {
+      setPanel('<strong>لینک معتبر نیست</strong><span>گردونه رو از داخل ربات باز کن؛ لینک هر چرخش مخصوص همون چرخشه.</span>', true);
+      spinBtn.disabled = true;
+    } else {
+      setPanel('<span>دکمه رو بزن و گردونه رو بچرخون. بعد از چرخش یه کد ۴ رقمی می‌گیری؛ اون کد رو توی ربات بفرست تا سکه‌ها به کیف پولت برسه.</span>');
+    }
+  }
+
+  function draw() {
+    var size = Math.min(window.innerWidth * 0.84, 380);
+    var dpr = window.devicePixelRatio || 1;
+    canvas.width = canvas.height = Math.round(size * dpr);
+    canvas.style.width = canvas.style.height = size + 'px';
+    var c = canvas.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var r = size / 2;
+    c.translate(r, r);
+    var fills = ['#3a1747', '#6b1630'];
+    for (var i = 0; i < N; i++) {
+      var a0 = (-90 + i * SEG) * Math.PI / 180;
+      var a1 = a0 + SEG * Math.PI / 180;
+      var big = PRIZES[i] >= 1000;
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.arc(0, 0, r, a0, a1);
+      c.closePath();
+      c.fillStyle = big ? '#8c6a14' : fills[i % 2];
+      c.fill();
+      c.lineWidth = 2;
+      c.strokeStyle = 'rgba(246, 221, 154, .55)';
+      c.stroke();
+
+      c.save();
+      c.rotate(a0 + (a1 - a0) / 2);
+      c.textAlign = 'right';
+      c.textBaseline = 'middle';
+      c.fillStyle = big ? '#fff4cf' : '#f6dd9a';
+      c.font = '900 ' + Math.round(size * 0.075) + 'px Vazirmatn, Tahoma, sans-serif';
+      c.fillText(fa(PRIZES[i]), r * 0.9, -size * 0.012);
+      c.font = '400 ' + Math.round(size * 0.04) + 'px Vazirmatn, Tahoma, sans-serif';
+      c.fillStyle = big ? '#fff4cf' : '#d9c488';
+      c.fillText('سکه', r * 0.9, size * 0.045);
+      c.restore();
+    }
+  }
+
+  function spin() {
+    if (target === null || spinning || finished) return;
+    spinning = true;
+    spinBtn.disabled = true;
+    spinBtn.textContent = 'در حال چرخش…';
+    setPanel('<span>گردونه می‌چرخه…</span>');
+    var center = (target + 0.5) * SEG;
+    var jitter = (Math.random() - 0.5) * SEG * 0.6;
+    var final = 360 * 6 + (360 - center) + jitter;
+    canvas.style.transform = 'rotate(' + final + 'deg)';
+  }
+
+  canvas.addEventListener('transitionend', function () {
+    if (!spinning) return;
+    spinning = false;
+    finished = true;
+    spinBtn.textContent = 'چرخوندی';
+    var code = String(fnv(token + '-pj') % 10000);
+    while (code.length < 4) code = '0' + code;
+    setPanel('<strong>🎉 ' + fa(PRIZES[target]) + ' سکه</strong><span>کد دریافت جایزه‌ات:</span><strong class="code" dir="ltr">' + code + '</strong><span>برگرد به ربات، دکمه دریافت جایزه رو بزن و این کد رو بفرست.</span>');
+  });
+
+  spinBtn.addEventListener('click', spin);
+  window.addEventListener('hashchange', function () {
+    if (spinning || finished) return;
+    target = readTarget();
+    spinBtn.disabled = target === null;
+    intro();
+  });
+  window.addEventListener('resize', draw);
+
+  var oddsList = document.getElementById('odds');
+  PRIZES.map(function (p, i) { return [p, CHANCES[i]]; })
+    .sort(function (a, b) { return a[0] - b[0]; })
+    .forEach(function (x) {
+      var li = document.createElement('li');
+      li.innerHTML = '<span>' + fa(x[0]) + ' سکه</span><b>' + x[1].toLocaleString('fa-IR', { maximumFractionDigits: 2 }) + '٪</b>';
+      oddsList.appendChild(li);
+    });
+
+  intro();
+  draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>
